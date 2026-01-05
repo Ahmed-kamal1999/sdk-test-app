@@ -53,15 +53,30 @@
 
     <!-- SDK Status Bar -->
     <div id="sdk-status-bar" class="fixed bottom-0 left-0 right-0 bg-gray-900 text-white text-xs py-2 px-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-4">
-                <span>SDK: <span id="sdk-status" class="text-yellow-400">Loading...</span></span>
-                <span>Session: <span id="session-id" class="text-blue-400 font-mono">—</span></span>
-                <span>Device: <span id="device-id" class="text-purple-400 font-mono">—</span></span>
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <span>SDK: <span id="sdk-status" class="text-yellow-400">Loading...</span></span>
+                    <span>Session: <span id="session-id" class="text-blue-400 font-mono">—</span></span>
+                    <span>Device: <span id="device-id" class="text-purple-400 font-mono">—</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span>Risk: <span id="risk-score" class="font-bold text-green-400">0</span></span>
+                    <span>Events: <span id="event-count" class="text-gray-400">0</span></span>
+                </div>
             </div>
-            <div class="flex items-center space-x-4">
-                <span>Risk: <span id="risk-score" class="font-bold text-green-400">0</span></span>
-                <span>Events: <span id="event-count" class="text-gray-400">0</span></span>
+            <!-- Network & Location Row -->
+            <div class="flex justify-between items-center mt-1 pt-1 border-t border-gray-700">
+                <div class="flex items-center space-x-4">
+                    <span>IP: <span id="network-ip" class="text-cyan-400 font-mono">—</span></span>
+                    <span>ISP: <span id="network-isp" class="text-cyan-400">—</span></span>
+                    <span>ASN: <span id="network-asn" class="text-cyan-400 font-mono">—</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span>Country: <span id="location-country" class="text-orange-400">—</span></span>
+                    <span>City: <span id="location-city" class="text-orange-400">—</span></span>
+                    <span>TZ: <span id="location-tz" class="text-orange-400">—</span></span>
+                </div>
             </div>
         </div>
     </div>
@@ -90,6 +105,20 @@
                         document.getElementById('sdk-status').className = 'text-green-400';
                         document.getElementById('session-id').textContent = fp.sessionId ? fp.sessionId.substring(0, 8) + '...' : '—';
                         document.getElementById('device-id').textContent = fp.deviceId ? fp.deviceId.substring(0, 8) + '...' : '—';
+
+                        // Display Network Info
+                        if (fp.network) {
+                            document.getElementById('network-ip').textContent = fp.network.ip || '—';
+                            document.getElementById('network-isp').textContent = fp.network.isp || '—';
+                            document.getElementById('network-asn').textContent = fp.network.asn ? fp.network.asn.substring(0, 20) + '...' : '—';
+                        }
+
+                        // Display Location Info
+                        if (fp.location) {
+                            document.getElementById('location-country').textContent = fp.location.country ? fp.location.country + ' (' + (fp.location.country_code || '') + ')' : '—';
+                            document.getElementById('location-city').textContent = fp.location.city || '—';
+                            document.getElementById('location-tz').textContent = fp.location.timezone || '—';
+                        }
 
                         // Set user if logged in
                         if (currentUser) {
