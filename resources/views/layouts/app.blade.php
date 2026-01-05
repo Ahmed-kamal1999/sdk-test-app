@@ -20,7 +20,7 @@
 </head>
 <body class="bg-gray-100 min-h-screen">
     <!-- Fraud Protection SDK -->
-    <script src="http://fraud-protection.test/sdk/fp.js"></script>
+    <script src="http://157.173.203.86/sdk/fp.js"></script>
 
     <!-- Navigation -->
     @if(request()->routeIs('dashboard') || request()->routeIs('payment') || request()->routeIs('transfer') || request()->routeIs('beneficiaries') || request()->routeIs('settings') || request()->routeIs('profile'))
@@ -81,9 +81,9 @@
 
             try {
                 await FraudProtection.init({
-                    apiKey: 'pk_3FeFbPjtiZqlMF4t6HESKnBmSOdIwpDo',
+                    apiKey: 'pk_TRtYs9H8eoaoUvweeXDi82zJZVWBDFta',
                     projectId: '1',
-                    endpoint: 'http://fraud-protection.test/api/v1',
+                    endpoint: 'http://157.173.203.86/api/v1',
                     debug: true,
                     onReady: function(fp) {
                         document.getElementById('sdk-status').textContent = 'Connected';

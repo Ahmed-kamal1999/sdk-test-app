@@ -8,7 +8,7 @@
 </head>
 <body class="bg-gray-900 text-white min-h-screen">
     <!-- Load SDK from Fraud Protection System -->
-    <script src="http://fraud-protection.test/sdk/fp.js" onerror="console.error('Failed to load SDK'); document.getElementById('sdk-status').textContent='SDK Load Failed'; document.getElementById('sdk-status').classList.add('text-red-400');"></script>
+    <script src="http://157.173.203.86/sdk/fp.js" onerror="console.error('Failed to load SDK'); document.getElementById('sdk-status').textContent='SDK Load Failed'; document.getElementById('sdk-status').classList.add('text-red-400');"></script>
 
     <div class="container mx-auto px-4 py-8">
         <h1 class="text-3xl font-bold mb-8 text-center">Fraud Protection SDK Test</h1>
@@ -247,9 +247,9 @@
 
             try {
                 await FraudProtection.init({
-                    apiKey: 'pk_3FeFbPjtiZqlMF4t6HESKnBmSOdIwpDo',
+                    apiKey: 'pk_TRtYs9H8eoaoUvweeXDi82zJZVWBDFta',
                     projectId: '1',
-                    endpoint: 'http://fraud-protection.test/api/v1',
+                    endpoint: 'http://157.173.203.86/api/v1',
                     debug: true,
                     onReady: function(fp) {
                         console.log('SDK Ready:', fp);
