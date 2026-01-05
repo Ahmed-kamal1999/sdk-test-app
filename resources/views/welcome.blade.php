@@ -170,6 +170,65 @@
             </div>
         </div>
 
+        <!-- Network & Location Info -->
+        <div class="bg-gray-800 rounded-lg p-6 mt-8">
+            <h2 class="text-xl font-bold mb-4">Network & Location Info</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Network Info -->
+                <div>
+                    <h3 class="text-lg font-semibold text-blue-400 mb-3">Network</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">IP Address:</span>
+                            <span id="network-ip" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">ISP:</span>
+                            <span id="network-isp" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Organization:</span>
+                            <span id="network-org" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">ASN:</span>
+                            <span id="network-asn" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Mobile Network:</span>
+                            <span id="network-mobile" class="font-mono text-green-400">-</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Location Info -->
+                <div>
+                    <h3 class="text-lg font-semibold text-purple-400 mb-3">Location</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Country:</span>
+                            <span id="location-country" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Region:</span>
+                            <span id="location-region" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">City:</span>
+                            <span id="location-city" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Timezone:</span>
+                            <span id="location-timezone" class="font-mono text-green-400">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Coordinates:</span>
+                            <span id="location-coords" class="font-mono text-green-400">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Device Fingerprint Details -->
         <div class="bg-gray-800 rounded-lg p-6 mt-8">
             <h2 class="text-xl font-bold mb-4">Device Fingerprint Details</h2>
@@ -261,6 +320,28 @@
                         document.getElementById('session-id').textContent = fp.sessionId || 'N/A';
 
                         logEvent('SDK_READY', { deviceId: fp.deviceId, sessionId: fp.sessionId });
+
+                        // Display Network Info
+                        if (fp.network) {
+                            document.getElementById('network-ip').textContent = fp.network.ip || '-';
+                            document.getElementById('network-isp').textContent = fp.network.isp || '-';
+                            document.getElementById('network-org').textContent = fp.network.organization || '-';
+                            document.getElementById('network-asn').textContent = fp.network.asn || '-';
+                            document.getElementById('network-mobile').textContent = fp.network.is_mobile ? 'Yes' : 'No';
+                            logEvent('NETWORK_INFO', fp.network);
+                        }
+
+                        // Display Location Info
+                        if (fp.location) {
+                            document.getElementById('location-country').textContent = (fp.location.country || '-') + ' (' + (fp.location.country_code || '') + ')';
+                            document.getElementById('location-region').textContent = fp.location.region || '-';
+                            document.getElementById('location-city').textContent = fp.location.city || '-';
+                            document.getElementById('location-timezone').textContent = fp.location.timezone || '-';
+                            if (fp.location.latitude && fp.location.longitude) {
+                                document.getElementById('location-coords').textContent = fp.location.latitude + ', ' + fp.location.longitude;
+                            }
+                            logEvent('LOCATION_INFO', fp.location);
+                        }
 
                         // Get and display fingerprint details
                         const fingerprint = FraudProtection.getFingerprint();
